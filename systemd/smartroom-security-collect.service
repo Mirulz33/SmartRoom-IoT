@@ -1,0 +1,19 @@
+# /etc/systemd/system/smartroom-security-collect.service
+[Unit]
+Description=SmartRoom Centralized Security Log Collection
+After=systemd-journald.service docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/opt/smartroom/security/scripts/run_collectors.sh
+TimeoutStartSec=240
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/smartroom/security
+StandardOutput=journal
+StandardError=journal

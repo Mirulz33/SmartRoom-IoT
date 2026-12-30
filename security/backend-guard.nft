@@ -1,0 +1,18 @@
+table inet smartroom_backend_guard {
+    chain output {
+        type filter hook output priority -10;
+        policy accept;
+
+        ip daddr 127.0.0.0/8 tcp dport 7579 \
+            meta skuid { 0, 33 } counter accept
+
+        ip daddr 127.0.0.0/8 tcp dport 7579 \
+            counter reject with tcp reset
+
+        ip6 daddr ::1 tcp dport 7579 \
+            meta skuid { 0, 33 } counter accept
+
+        ip6 daddr ::1 tcp dport 7579 \
+            counter reject with tcp reset
+    }
+}

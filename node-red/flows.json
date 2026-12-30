@@ -1,0 +1,926 @@
+[
+    {
+        "id": "e220476f1522dd85",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "srflow01",
+        "type": "tab",
+        "label": "Smart Room Dashboard",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "5dcbd219459b9b57",
+        "type": "tab",
+        "label": "Automatic Sensor Discovery",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "45369c46c0e9f284",
+        "type": "tls-config",
+        "name": "SmartRoom mTLS",
+        "cert": "/tls/client.cert.pem",
+        "key": "/tls/client.key.pem",
+        "ca": "/tls/ca.cert.pem",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "localhost",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "srbase01",
+        "type": "ui-base",
+        "name": "Smart Room Monitoring",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [],
+        "showPathInSidebar": false,
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 3,
+        "showDisconnectNotification": true
+    },
+    {
+        "id": "srtheme01",
+        "type": "ui-theme",
+        "name": "Smart Room Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#2563eb",
+            "bgPage": "#f1f5f9",
+            "groupBg": "#ffffff",
+            "groupOutline": "#e2e8f0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "srpage01",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "srbase01",
+        "path": "/overview",
+        "icon": "dashboard",
+        "layout": "grid",
+        "theme": "srtheme01",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "srgroup01",
+        "type": "ui-group",
+        "name": "Room Environment",
+        "page": "srpage01",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6bdd52a6fa4c82a8",
+        "type": "mqtt-broker",
+        "name": "SmartRoom Secure MQTT",
+        "broker": "127.0.0.1",
+        "port": "8883",
+        "tls": "45369c46c0e9f284",
+        "clientid": "smartroom-nodered",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "5",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e51d01267713d803",
+        "type": "sqlitedb",
+        "db": "/data/database/smartroom.db",
+        "mode": "RW",
+        "ext": false
+    },
+    {
+        "id": "ca3e6efa0524cfe1",
+        "type": "sqlitedb",
+        "db": "/data/database/smartroom.db",
+        "mode": "RW",
+        "ext": false
+    },
+    {
+        "id": "ce983f65c15a8c01",
+        "type": "debug",
+        "z": "e220476f1522dd85",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "06244dbd4c5baa64",
+        "type": "mqtt in",
+        "z": "e220476f1522dd85",
+        "name": "Smart Room Telemetry",
+        "topic": "smartroom/devices/+/telemetry",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "6bdd52a6fa4c82a8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 80,
+        "wires": [
+            [
+                "ce983f65c15a8c01",
+                "b3c5b3bace86ef29"
+            ]
+        ]
+    },
+    {
+        "id": "b3c5b3bace86ef29",
+        "type": "link out",
+        "z": "e220476f1522dd85",
+        "name": "Forward to Dashboard",
+        "mode": "link",
+        "links": [
+            "srinput01"
+        ],
+        "x": 435,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "srinput01",
+        "type": "link in",
+        "z": "srflow01",
+        "name": "Secure Sensor Input",
+        "links": [
+            "b3c5b3bace86ef29"
+        ],
+        "x": 125,
+        "y": 100,
+        "wires": [
+            [
+                "srregistry01"
+            ]
+        ]
+    },
+    {
+        "id": "srtick01",
+        "type": "inject",
+        "z": "srflow01",
+        "name": "Offline Watchdog",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "watchdog",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "srregistry01"
+            ]
+        ]
+    },
+    {
+        "id": "srregistry01",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Sensor Registry and Watchdog",
+        "func": "const allowed = {\n    \"virtual-sensor-01\": \"VIRTUAL-SENSOR-01\",\n    \"virtual-sensor-02\": \"VIRTUAL-SENSOR-02\"\n};\n\nconst now = Date.now();\n\nconst permanent = flow.get(\"permanentRegistry\");\n\n// Fail closed if the database registry is unavailable.\nif (\n    !permanent ||\n    !permanent.devices ||\n    !Number.isSafeInteger(permanent.synchronizedAt) ||\n    now - permanent.synchronizedAt > 15000 ||\n    permanent.synchronizedAt > now\n) {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Registry unavailable or stale\"\n    });\n\n    return null;\n}\n\nconst previous = flow.get(\"sensorRegistry\") || {\n    devices: {}\n};\n\nconst state = {\n    devices: {}\n};\n\n// Build sensor state using permanent SQLite identities.\nfor (const [cn, registered] of\n    Object.entries(permanent.devices)) {\n\n    if (\n        !Object.prototype.hasOwnProperty.call(allowed, cn) ||\n        registered.deviceId !== allowed[cn]\n    ) {\n        continue;\n    }\n\n    const old = previous.devices?.[cn];\n\n    const sameIdentity =\n        old &&\n        old.id === registered.id &&\n        old.deviceId === registered.deviceId;\n\n    state.devices[cn] = {\n        id: registered.id,\n        name: registered.name,\n        deviceId: registered.deviceId,\n        certificateCN: cn,\n        temperature: sameIdentity\n            ? old.temperature ?? null : null,\n        humidity: sameIdentity\n            ? old.humidity ?? null : null,\n        timestamp: sameIdentity\n            ? old.timestamp ?? 0 : 0,\n        lastSeen: sameIdentity\n            ? old.lastSeen ?? 0 : 0\n    };\n}\n\n// Process incoming telemetry.\nif (msg.topic !== \"watchdog\") {\n\n    const parts = String(msg.topic || \"\").split(\"/\");\n\n    if (\n        parts.length !== 4 ||\n        parts[0] !== \"smartroom\" ||\n        parts[1] !== \"devices\" ||\n        parts[3] !== \"telemetry\"\n    ) {\n        return null;\n    }\n\n    const cn = parts[2];\n\n    if (!Object.prototype.hasOwnProperty.call(\n        allowed, cn\n    )) {\n        return null;\n    }\n\n    const p = msg.payload;\n\n    if (\n        !p ||\n        typeof p !== \"object\" ||\n        Array.isArray(p) ||\n        p.deviceId !== allowed[cn]\n    ) {\n        return null;\n    }\n\n    // Reject telemetry from unregistered devices.\n    const s = state.devices[cn];\n\n    if (!s || s.deviceId !== p.deviceId) {\n        node.warn(\"Telemetry rejected: unregistered device\");\n        return null;\n    }\n\n    if (\n        !Number.isFinite(p.temperature) ||\n        p.temperature < -40 ||\n        p.temperature > 80 ||\n        !Number.isFinite(p.humidity) ||\n        p.humidity < 0 ||\n        p.humidity > 100 ||\n        !Number.isSafeInteger(p.timestamp) ||\n        Math.abs(now - p.timestamp) > 120000 ||\n        msg.retain\n    ) {\n        return null;\n    }\n\n    // Reject duplicate or older readings.\n    if (s.timestamp && p.timestamp <= s.timestamp) {\n        return null;\n    }\n\n    Object.assign(s, {\n        temperature: p.temperature,\n        humidity: p.humidity,\n        timestamp: p.timestamp,\n        lastSeen: now\n    });\n}\n\n// Context stores live state, not allocated identities.\nflow.set(\"sensorRegistry\", state);\n\n// Generate dashboard data.\nconst sensors = Object.values(state.devices).map(s => {\n\n    const online =\n        s.lastSeen > 0 &&\n        now - s.lastSeen < 90000;\n\n    return {\n        ...s,\n        online: online,\n        alert: online &&\n            Number.isFinite(s.temperature) &&\n            s.temperature >= 30\n    };\n});\n\nmsg.payload = {\n    sensors: sensors,\n    total: sensors.length,\n    online: sensors.filter(s => s.online).length,\n    offline: sensors.filter(s => !s.online).length,\n    alerts: sensors.filter(s => s.alert).length\n};\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: sensors.length + \" database-backed sensors\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 120,
+        "wires": [
+            [
+                "srtemplate01",
+                "53ddf9b6486493d9"
+            ]
+        ]
+    },
+    {
+        "id": "srtemplate01",
+        "type": "ui-template",
+        "z": "srflow01",
+        "group": "srgroup01",
+        "page": "",
+        "ui": "",
+        "name": "Dynamic Smart Room Dashboard",
+        "order": 1,
+        "width": "12",
+        "height": "0",
+        "format": "<template>\n<div class=\"sr-wrap\" v-if=\"msg && msg.payload\">\n<h1>Smart Room Monitoring</h1>\n<p class=\"sr-sub\">Secure Environment Monitoring System</p>\n<div class=\"sr-grid\">\n<div class=\"sr-card\">Total Sensors<strong>{{msg.payload.total}}</strong></div>\n<div class=\"sr-card\">Online<strong class=\"sr-green\">{{msg.payload.online}}</strong></div>\n<div class=\"sr-card\">Offline<strong class=\"sr-red\">{{msg.payload.offline}}</strong></div>\n<div class=\"sr-card\">Active Alerts<strong class=\"sr-amber\">{{msg.payload.alerts}}</strong></div>\n</div>\n<h2>Discovered Sensors</h2>\n<p v-if=\"!msg.payload.total\">Waiting for authorized sensor telemetry...</p>\n<div class=\"sr-sensors\">\n<div class=\"sr-card\" v-for=\"s in msg.payload.sensors\" :key=\"s.id\">\n<div class=\"sr-head\"><h3>{{s.name}} \u2014 {{s.id}}</h3><span :class=\"s.online?'sr-green':'sr-red'\">\u25cf {{s.online?'Online':'Offline'}}</span></div>\n<p class=\"sr-sub\">{{s.deviceId}}</p>\n<div class=\"sr-readings\"><div>Temperature<strong class=\"sr-amber\">{{s.temperature}} \u00b0C</strong></div><div>Humidity<strong class=\"sr-blue\">{{s.humidity}} %</strong></div></div>\n<p v-if=\"!s.online\" class=\"sr-red\">Last recorded readings \u2014 sensor offline</p>\n<p v-if=\"s.alert\" class=\"sr-red\">\u26a0 High temperature detected</p>\n<small>Last seen: {{new Date(s.lastSeen).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})}}</small>\n</div>\n</div>\n</div>\n</template>\n<style>\n.sr-wrap{font-family:Arial,sans-serif;padding:16px}.sr-wrap h1{font-size:26px;margin-bottom:4px}.sr-wrap h2{font-size:20px;margin:24px 0 12px}.sr-sub{opacity:.7;margin:6px 0 18px}.sr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.sr-card{border:1px solid #94a3b855;border-radius:14px;padding:20px;background:#94a3b80c}.sr-card strong{display:block;font-size:30px;margin-top:10px}.sr-sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.sr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sr-head h3{font-size:17px}.sr-readings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.sr-green{color:#16a34a}.sr-red{color:#dc2626}.sr-amber{color:#d97706}.sr-blue{color:#2563eb}\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 730,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ef4456670d9cb982",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Chart Data Processor",
+        "func": "\nif (msg.topic === \"watchdog\") return null;\n\nconst sensors = msg.payload?.sensors;\n\nif (!Array.isArray(sensors)) return null;\n\nconst cn = String(msg.topic).split(\"/\")[2];\n\nconst sensor = sensors.find(\n    s => s.deviceId === cn.toUpperCase()\n);\n\nif (!sensor || !sensor.online) return null;\n\nconst temperature = {\n    topic: sensor.name,\n    payload: sensor.temperature,\n    timestamp: sensor.timestamp\n};\n\nconst humidity = {\n    topic: sensor.name,\n    payload: sensor.humidity,\n    timestamp: sensor.timestamp\n};\n\nreturn [temperature, humidity];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 260,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "abf876235d32e345",
+        "type": "ui-chart",
+        "z": "srflow01",
+        "group": "srgroup01",
+        "name": "Temperature History",
+        "label": "Temperature History (\u00b0C)",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "value",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "30",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 840,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0ddab1be10ba2a42",
+        "type": "ui-chart",
+        "z": "srflow01",
+        "group": "srgroup01",
+        "name": "Humidity History",
+        "label": "Humidity History (%)",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "value",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "30",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 840,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9dedd944e7db6a21",
+        "type": "sqlite",
+        "z": "srflow01",
+        "mydb": "ca3e6efa0524cfe1",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO telemetry (\n    sensor_id,\n    temperature,\n    humidity,\n    timestamp,\n    received_at\n)\nSELECT\n    sensor_id,\n    $temperature,\n    $humidity,\n    $timestamp,\n    $received_at\nFROM sensors\nWHERE sensor_id = $sensor_id\n  AND device_id = $device_id\n  AND certificate_cn = $certificate_cn\nON CONFLICT(sensor_id, timestamp) DO NOTHING;",
+        "name": "Smart Room Database",
+        "x": 760,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "53ddf9b6486493d9",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Prepare Validated Telemetry",
+        "func": "\n// Exclude watchdog messages.\nif (msg.topic === \"watchdog\") {\n    return null;\n}\n\n// Validate telemetry topic.\nconst parts = String(msg.topic || \"\").split(\"/\");\n\nif (\n    parts.length !== 4 ||\n    parts[0] !== \"smartroom\" ||\n    parts[1] !== \"devices\" ||\n    parts[3] !== \"telemetry\"\n) {\n    return null;\n}\n\nconst cn = parts[2];\n\n// Retrieve validated sensor data.\nconst sensors = msg.payload?.sensors;\n\nif (!Array.isArray(sensors)) {\n    return null;\n}\n\nconst sensor = sensors.find(\n    s => s.deviceId === cn.toUpperCase()\n);\n\nif (!sensor || !sensor.online) {\n    return null;\n}\n\n// Additional data validation.\nif (\n    !Number.isFinite(sensor.temperature) ||\n    sensor.temperature < -40 ||\n    sensor.temperature > 80 ||\n    !Number.isFinite(sensor.humidity) ||\n    sensor.humidity < 0 ||\n    sensor.humidity > 100 ||\n    !Number.isSafeInteger(sensor.timestamp)\n) {\n    return null;\n}\n\n// Bind parameters to the prepared SQL statement.\nmsg.params = {\n    $sensor_id: sensor.id,\n    $device_id: sensor.deviceId,\n    $certificate_cn: cn,\n    $temperature: sensor.temperature,\n    $humidity: sensor.humidity,\n    $timestamp: sensor.timestamp,\n    $received_at: sensor.lastSeen\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 380,
+        "wires": [
+            [
+                "9dedd944e7db6a21",
+                "65c2000000000001"
+            ]
+        ]
+    },
+    {
+        "id": "01d5ce0271485897",
+        "type": "inject",
+        "z": "srflow01",
+        "name": "Refresh Permanent Registry",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 440,
+        "wires": [
+            [
+                "063b1f470525b1df"
+            ]
+        ]
+    },
+    {
+        "id": "063b1f470525b1df",
+        "type": "sqlite",
+        "z": "srflow01",
+        "mydb": "e51d01267713d803",
+        "sqlquery": "fixed",
+        "sql": "SELECT\n    sensor_id,\n    device_id,\n    certificate_cn,\n    display_name,\n    registered_at,\n    last_seen\nFROM sensors\nORDER BY registered_at, sensor_id;",
+        "name": "Load Permanent Sensor Registry",
+        "x": 540,
+        "y": 440,
+        "wires": [
+            [
+                "6e71ac4af73713bf"
+            ]
+        ]
+    },
+    {
+        "id": "6e71ac4af73713bf",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Synchronize Permanent Registry",
+        "func": "const rows = msg.payload;\n\nif (!Array.isArray(rows)) {\n    node.error(\"Invalid database registry response\");\n    return null;\n}\n\nconst devices = {};\n\nfor (const row of rows) {\n\n    if (\n        typeof row.certificate_cn !== \"string\" ||\n        typeof row.device_id !== \"string\" ||\n        typeof row.display_name !== \"string\" ||\n        !/^SENSOR-\\d+$/.test(row.sensor_id)\n    ) {\n        node.error(\"Invalid permanent sensor record\");\n        return null;\n    }\n\n    devices[row.certificate_cn] = {\n        id: row.sensor_id,\n        name: row.display_name,\n        deviceId: row.device_id,\n        certificateCN: row.certificate_cn,\n        registeredAt: row.registered_at\n    };\n}\n\nconst registry = {\n    devices: devices,\n    synchronizedAt: Date.now()\n};\n\nflow.set(\"permanentRegistry\", registry);\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: rows.length + \" sensors synchronized\"\n});\n\nmsg.payload = {\n    total: rows.length,\n    sensors: Object.values(devices)\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 440,
+        "wires": [
+            [
+                "963fc5220c999eff"
+            ]
+        ]
+    },
+    {
+        "id": "963fc5220c999eff",
+        "type": "debug",
+        "z": "srflow01",
+        "name": "Registry Synchronization Result",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 270,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "8b8fbe41dbe8dab2",
+        "type": "inject",
+        "z": "srflow01",
+        "name": "Daily Retention Scheduler",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "86400",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "10",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 320,
+        "y": 640,
+        "wires": [
+            [
+                "b71cdabe394a6f05"
+            ]
+        ]
+    },
+    {
+        "id": "b71cdabe394a6f05",
+        "type": "sqlite",
+        "z": "srflow01",
+        "mydb": "e51d01267713d803",
+        "sqlquery": "fixed",
+        "sql": "DELETE FROM telemetry\nWHERE received_at <\n    (CAST(strftime('%s', 'now') AS INTEGER) * 1000)\n    - (30 * 24 * 60 * 60 * 1000);",
+        "name": "Delete Expired Telemetry",
+        "x": 610,
+        "y": 640,
+        "wires": [
+            [
+                "0aa4829245a6e47b"
+            ]
+        ]
+    },
+    {
+        "id": "0aa4829245a6e47b",
+        "type": "debug",
+        "z": "srflow01",
+        "name": "Retention Cleanup Result",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 950,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "d390a5e463f74d99",
+        "type": "inject",
+        "z": "srflow01",
+        "name": "Load Chart History",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 230,
+        "y": 740,
+        "wires": [
+            [
+                "1d6053ddd96df711"
+            ]
+        ]
+    },
+    {
+        "id": "1d6053ddd96df711",
+        "type": "sqlite",
+        "z": "srflow01",
+        "mydb": "e51d01267713d803",
+        "sqlquery": "fixed",
+        "sql": "SELECT\n    s.sensor_id,\n    s.display_name,\n    t.temperature,\n    t.humidity,\n    t.timestamp\nFROM telemetry AS t\nINNER JOIN sensors AS s\n    ON t.sensor_id = s.sensor_id\nWHERE t.timestamp >=\n    (CAST(strftime('%s', 'now') AS INTEGER)\n    * 1000) - 1800000\nAND t.received_at >=\n    (CAST(strftime('%s', 'now') AS INTEGER)\n    * 1000) - 2592000000\nORDER BY t.timestamp ASC, s.sensor_id ASC;",
+        "name": "Retrieve Historical Readings",
+        "x": 520,
+        "y": 740,
+        "wires": [
+            [
+                "7bb32bb2d6575a9b"
+            ]
+        ]
+    },
+    {
+        "id": "7bb32bb2d6575a9b",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Historical Chart Processor",
+        "func": "\nconst rows = msg.payload;\n\nif (!Array.isArray(rows)) {\n    node.error(\"Invalid historical database response\");\n    return null;\n}\n\nconst now = Date.now();\nconst cutoff = now - 1800000;\n\nconst seen = new Set();\nconst sensors = new Set();\n\nconst temperature = [];\nconst humidity = [];\n\nfor (const row of rows) {\n\n    if (\n        !row ||\n        !/^SENSOR-\\d+$/.test(row.sensor_id) ||\n        typeof row.display_name !== \"string\" ||\n        !Number.isSafeInteger(row.timestamp) ||\n        row.timestamp < cutoff ||\n        row.timestamp > now + 120000 ||\n        !Number.isFinite(row.temperature) ||\n        row.temperature < -40 ||\n        row.temperature > 80 ||\n        !Number.isFinite(row.humidity) ||\n        row.humidity < 0 ||\n        row.humidity > 100\n    ) continue;\n\n    const key = row.sensor_id + \":\" + row.timestamp;\n\n    if (seen.has(key)) continue;\n\n    seen.add(key);\n    sensors.add(row.sensor_id);\n\n    temperature.push({\n        series: row.display_name,\n        timestamp: row.timestamp,\n        value: row.temperature\n    });\n\n    humidity.push({\n        series: row.display_name,\n        timestamp: row.timestamp,\n        value: row.humidity\n    });\n}\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: temperature.length + \" readings synchronized\"\n});\n\nreturn [\n    {\n        action: \"replace\",\n        payload: temperature\n    },\n    {\n        action: \"replace\",\n        payload: humidity\n    },\n    {\n        payload: {\n            totalReadings: temperature.length,\n            totalSensors: sensors.size,\n            temperaturePoints: temperature.length,\n            humidityPoints: humidity.length,\n            synchronizedAt: now\n        }\n    }\n];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 740,
+        "wires": [
+            [
+                "abf876235d32e345"
+            ],
+            [
+                "0ddab1be10ba2a42"
+            ],
+            [
+                "24c5f9e1082aa8f6"
+            ]
+        ]
+    },
+    {
+        "id": "24c5f9e1082aa8f6",
+        "type": "debug",
+        "z": "srflow01",
+        "name": "Historical Retrieval Result",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1090,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "d919ddc61cd22042",
+        "type": "mqtt in",
+        "z": "5dcbd219459b9b57",
+        "name": "Secure Sensor Discovery",
+        "topic": "smartroom/devices/+/discovery",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "6bdd52a6fa4c82a8",
+        "nl": false,
+        "rap": true,
+        "rh": "2",
+        "inputs": 0,
+        "x": 410,
+        "y": 140,
+        "wires": [
+            [
+                "bc6679527926998b"
+            ]
+        ]
+    },
+    {
+        "id": "bc6679527926998b",
+        "type": "function",
+        "z": "5dcbd219459b9b57",
+        "name": "Validate Sensor Discovery",
+        "func": "// Explicitly authorized virtual devices.\nconst allowed = {\n    \"virtual-sensor-01\": \"VIRTUAL-SENSOR-01\",\n    \"virtual-sensor-02\": \"VIRTUAL-SENSOR-02\"\n};\n\n// Reject retained discovery messages.\nif (msg.retain) {\n    return null;\n}\n\n// Validate discovery topic.\nconst parts = String(msg.topic || \"\").split(\"/\");\n\nif (\n    parts.length !== 4 ||\n    parts[0] !== \"smartroom\" ||\n    parts[1] !== \"devices\" ||\n    parts[3] !== \"discovery\"\n) {\n    return null;\n}\n\nconst cn = parts[2];\n\n// Default-deny authorization.\nif (!Object.prototype.hasOwnProperty.call(\n    allowed, cn\n)) {\n    node.warn(\"Unauthorized discovery identity\");\n    return null;\n}\n\nconst p = msg.payload;\n\n// Validate discovery payload.\nif (\n    !p ||\n    typeof p !== \"object\" ||\n    Array.isArray(p) ||\n    p.deviceId !== allowed[cn] ||\n    p.deviceType !== \"VIRTUAL\" ||\n    p.sensorType !== \"DHT22\" ||\n    p.schemaVersion !== 1\n) {\n    node.warn(\"Invalid discovery payload\");\n    return null;\n}\n\nif (\n    !Array.isArray(p.capabilities) ||\n    p.capabilities.length !== 2 ||\n    !p.capabilities.includes(\"temperature\") ||\n    !p.capabilities.includes(\"humidity\")\n) {\n    return null;\n}\n\n// Preserve validated identity.\nmsg.discovery = {\n    certificate_cn: cn,\n    device_id: p.deviceId,\n    received_at: Date.now()\n};\n\n// Prepared statement parameters.\nmsg.params = {\n    $certificate_cn: cn,\n    $device_id: p.deviceId,\n    $last_seen: msg.discovery.received_at\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 140,
+        "wires": [
+            [
+                "f28f439230d283f8"
+            ]
+        ]
+    },
+    {
+        "id": "7f4ed443e958be0c",
+        "type": "sqlite",
+        "z": "5dcbd219459b9b57",
+        "mydb": "e51d01267713d803",
+        "sqlquery": "prepared",
+        "sql": "SELECT\n    sensor_id,\n    device_id,\n    certificate_cn,\n    display_name,\n    registered_at,\n    last_seen\nFROM sensors\nWHERE certificate_cn = $certificate_cn\nAND device_id = $device_id;",
+        "name": "Retrieve Assigned Sensor ID",
+        "x": 680,
+        "y": 260,
+        "wires": [
+            [
+                "61c6c02a8455ddde"
+            ]
+        ]
+    },
+    {
+        "id": "61c6c02a8455ddde",
+        "type": "debug",
+        "z": "5dcbd219459b9b57",
+        "name": "Discovery Registration Result",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 990,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "6194bb98729bb853",
+        "type": "function",
+        "z": "5dcbd219459b9b57",
+        "name": "Prepare Identity Lookup",
+        "func": "const d = msg.discovery;\n\nif (!d) {\n    node.error(\"Missing validated discovery identity\", msg);\n    return null;\n}\n\nmsg.params = {\n    $certificate_cn: d.certificate_cn,\n    $device_id: d.device_id\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 260,
+        "wires": [
+            [
+                "7f4ed443e958be0c"
+            ]
+        ]
+    },
+    {
+        "id": "f28f439230d283f8",
+        "type": "sqlite",
+        "z": "5dcbd219459b9b57",
+        "mydb": "e51d01267713d803",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO sensor_registration (\n    certificate_cn,\n    device_id,\n    last_seen\n)\nVALUES (\n    $certificate_cn,\n    $device_id,\n    $last_seen\n);",
+        "name": "Register Authorized Sensor",
+        "x": 980,
+        "y": 140,
+        "wires": [
+            [
+                "6194bb98729bb853"
+            ]
+        ]
+    },
+    {
+        "id": "65c2000000000001",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Prepare Mobius CIN",
+        "func": "\nconst p = msg.params;\n\nif (!p || typeof p !== \"object\") {\n    return null;\n}\n\nconst allowed = {\n    \"virtual-sensor-01\": \"VIRTUAL-SENSOR-01\",\n    \"virtual-sensor-02\": \"VIRTUAL-SENSOR-02\"\n};\n\nconst cn = p.$certificate_cn;\n\nif (!Object.prototype.hasOwnProperty.call(\n    allowed, cn\n)) {\n    return null;\n}\n\nif (\n    p.$device_id !== allowed[cn] ||\n    !/^SENSOR-\\d+$/.test(p.$sensor_id) ||\n    !Number.isFinite(p.$temperature) ||\n    p.$temperature < -40 ||\n    p.$temperature > 80 ||\n    !Number.isFinite(p.$humidity) ||\n    p.$humidity < 0 ||\n    p.$humidity > 100 ||\n    !Number.isSafeInteger(p.$timestamp) ||\n    !Number.isSafeInteger(p.$received_at) ||\n    Math.abs(Date.now() - p.$timestamp) > 120000\n) {\n    return null;\n}\n\n// One in-flight request per authorized sensor.\nconst pending = flow.get(\"mobiusPending\") || {};\nconst now = Date.now();\n\nif (pending[cn] && now - pending[cn].at < 15000) {\n    node.warn(\"Mobius forwarding busy: \" + cn);\n    return null;\n}\n\nconst last = context.get(\"lastForwarded\") || {};\n\nif (\n    last[cn] &&\n    p.$timestamp <= last[cn]\n) {\n    return null;\n}\n\nconst requestId =\n    \"sr-\" + cn + \"-\" + p.$timestamp;\n\npending[cn] = {\n    at: now,\n    requestId: requestId\n};\n\nflow.set(\"mobiusPending\", pending);\n\nlast[cn] = p.$timestamp;\ncontext.set(\"lastForwarded\", last);\n\nconst reading = {\n    sensorId: p.$sensor_id,\n    deviceId: p.$device_id,\n    certificateCN: cn,\n    temperature: p.$temperature,\n    humidity: p.$humidity,\n    timestamp: p.$timestamp,\n    receivedAt: p.$received_at,\n    synthetic: true,\n    source: \"virtual-sensor\",\n    testType: \"automatic-telemetry\"\n};\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: \"Forwarding \" + cn\n});\n\n// Build a fresh message, not the original SQL message.\nreturn {\n    url: \"https://127.0.0.1/Mobius/SmartRoom/\" + cn,\n    requestTimeout: 5000,\n    followRedirects: false,\n\n    headers: {\n        \"X-M2M-Origin\": \"CSmartRoomNodeRED\",\n        \"X-M2M-RI\": requestId,\n        \"X-M2M-RVI\": \"3\",\n        \"Content-Type\": \"application/json;ty=4\",\n        \"Accept\": \"application/json\"\n    },\n\n    payload: JSON.stringify({\n        \"m2m:cin\": {\n            cnf: \"application/json:0\",\n            con: JSON.stringify(reading)\n        }\n    }),\n\n    mobiusMeta: {\n        cn: cn,\n        requestId: requestId,\n        reading: reading\n    }\n};\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 860,
+        "wires": [
+            [
+                "65c2000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "65c2000000000002",
+        "type": "http request",
+        "z": "srflow01",
+        "name": "Mobius HTTPS mTLS",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "65c2000000000005",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": true,
+        "headers": [],
+        "x": 680,
+        "y": 860,
+        "wires": [
+            [
+                "65c2000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "65c2000000000003",
+        "type": "function",
+        "z": "srflow01",
+        "name": "Verify Mobius Response",
+        "func": "\nconst meta = msg.mobiusMeta;\n\nif (!meta) {\n    node.warn(\"Mobius response missing metadata\");\n    return null;\n}\n\nconst pending = flow.get(\"mobiusPending\") || {};\n\nif (\n    pending[meta.cn] &&\n    pending[meta.cn].requestId === meta.requestId\n) {\n    delete pending[meta.cn];\n    flow.set(\"mobiusPending\", pending);\n}\n\nconst headers = msg.headers || {};\nconst rsc = String(headers[\"x-m2m-rsc\"] || \"\");\n\nlet result = msg.payload;\n\nif (typeof result === \"string\") {\n    try {\n        result = JSON.parse(result);\n    } catch {\n        result = null;\n    }\n}\n\nconst instance = result?.[\"m2m:cin\"];\n\nlet stored = null;\n\ntry {\n    stored = typeof instance?.con === \"string\"\n        ? JSON.parse(instance.con)\n        : instance?.con;\n} catch {\n    stored = null;\n}\n\nconst expected = meta.reading;\n\nconst matched = stored &&\n    Object.keys(expected).every(\n        key => stored[key] === expected[key]\n    );\n\nconst success =\n    Number(msg.statusCode) === 201 &&\n    rsc === \"2001\" &&\n    !!instance?.ri &&\n    !!matched &&\n    !msg.error;\n\nconst stats = flow.get(\"mobiusForwardStats\") || {\n    success: 0,\n    failure: 0,\n    devices: {}\n};\n\nconst device = stats.devices[meta.cn] || {\n    success: 0,\n    failure: 0\n};\n\nif (success) {\n\n    stats.success++;\n    device.success++;\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: stats.success + \" forwarded\"\n    });\n\n} else {\n\n    stats.failure++;\n    device.failure++;\n\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: stats.failure + \" failed\"\n    });\n\n    node.warn(\n        \"Mobius forwarding failed: \" +\n        meta.cn +\n        \" HTTP=\" + String(msg.statusCode || \"-\") +\n        \" RSC=\" + rsc\n    );\n}\n\ndevice.lastAttempt = Date.now();\nstats.devices[meta.cn] = device;\n\nflow.set(\"mobiusForwardStats\", stats);\n\nreturn {\n    payload: {\n        event: success\n            ? \"MOBIUS_FORWARD_SUCCESS\"\n            : \"MOBIUS_FORWARD_FAILURE\",\n\n        deviceId: expected.deviceId,\n        timestamp: expected.timestamp,\n        http: msg.statusCode || null,\n        rsc: rsc,\n        resourceId: success ? instance.ri : null,\n        totalSuccess: stats.success,\n        totalFailure: stats.failure\n    }\n};\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 860,
+        "wires": [
+            [
+                "65c2000000000004"
+            ]
+        ]
+    },
+    {
+        "id": "65c2000000000004",
+        "type": "debug",
+        "z": "srflow01",
+        "name": "Mobius Forwarding Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1190,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "65c2000000000005",
+        "type": "tls-config",
+        "name": "SmartRoom Mobius HTTPS mTLS",
+        "cert": "/tls/client.cert.pem",
+        "key": "/tls/client.key.pem",
+        "ca": "/tls/ca.cert.pem",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "localhost",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "65c2000000000006",
+        "type": "catch",
+        "z": "srflow01",
+        "name": "Mobius Request Errors",
+        "scope": [
+            "65c2000000000002"
+        ],
+        "uncaught": false,
+        "x": 680,
+        "y": 930,
+        "wires": [
+            [
+                "65c2000000000003"
+            ]
+        ]
+    }
+]

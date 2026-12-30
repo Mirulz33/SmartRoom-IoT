@@ -1,0 +1,12 @@
+# /etc/systemd/system/smartroom-security-retention.timer
+[Unit]
+Description=SmartRoom Daily Security Event Retention
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=true
+AccuracySec=1min
+Unit=smartroom-security-retention.service
+
+[Install]
+WantedBy=timers.target

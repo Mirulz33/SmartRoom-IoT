@@ -1,0 +1,50 @@
+server {
+    listen 127.0.0.1:8443 ssl;
+    server_name localhost smartroom-server;
+
+    ssl_certificate /etc/nginx/smartroom-tls/server.cert.pem;
+    ssl_certificate_key /etc/nginx/smartroom-tls/server.key.pem;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_tickets off;
+    ssl_verify_client off;
+
+    server_tokens off;
+
+    access_log /var/log/nginx/smartroom-dashboard-access.log smartroom_dashboard_security;
+    error_log /var/log/nginx/smartroom-dashboard-error.log warn;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+
+    location = /dashboard {
+        return 302 /dashboard/overview;
+    }
+
+    location /dashboard/ {
+        auth_basic "Smart Room Monitoring";
+        auth_basic_user_file /etc/nginx/smartroom-auth/viewers.htpasswd;
+
+        proxy_set_header Authorization "";
+
+        proxy_pass http://127.0.0.1:1880;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $smartroom_dashboard_connection;
+
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+        proxy_buffering off;
+    }
+
+    location / {
+        return 403;
+    }
+}

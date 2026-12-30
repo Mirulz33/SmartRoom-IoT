@@ -1,0 +1,17 @@
+user virtual-sensor-01
+topic write smartroom/devices/virtual-sensor-01/discovery
+topic write smartroom/devices/virtual-sensor-01/telemetry
+topic write smartroom/devices/virtual-sensor-01/status
+
+user virtual-sensor-02
+topic write smartroom/devices/virtual-sensor-02/discovery
+topic write smartroom/devices/virtual-sensor-02/telemetry
+topic write smartroom/devices/virtual-sensor-02/status
+
+user nodered-service
+topic read smartroom/devices/virtual-sensor-01/discovery
+topic read smartroom/devices/virtual-sensor-01/telemetry
+topic read smartroom/devices/virtual-sensor-01/status
+topic read smartroom/devices/virtual-sensor-02/discovery
+topic read smartroom/devices/virtual-sensor-02/telemetry
+topic read smartroom/devices/virtual-sensor-02/status

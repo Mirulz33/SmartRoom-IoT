@@ -1,0 +1,12 @@
+# /etc/systemd/system/smartroom-security-collect.timer
+[Unit]
+Description=SmartRoom Automatic Security Log Collection
+
+[Timer]
+OnBootSec=60s
+OnUnitInactiveSec=5min
+AccuracySec=1s
+Unit=smartroom-security-collect.service
+
+[Install]
+WantedBy=timers.target

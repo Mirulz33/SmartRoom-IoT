@@ -1,0 +1,23 @@
+per_listener_settings true
+
+listener 8883 0.0.0.0
+protocol mqtt
+
+cafile /etc/mosquitto/smartroom-tls/ca.cert.pem
+certfile /etc/mosquitto/smartroom-tls/server.cert.pem
+keyfile /etc/mosquitto/smartroom-tls/server.key.pem
+crlfile /etc/mosquitto/smartroom-tls/ca.crl.pem
+
+tls_version tlsv1.2
+require_certificate true
+use_identity_as_username true
+allow_anonymous false
+
+acl_file /etc/mosquitto/smartroom.acl
+
+connection_messages true
+log_type error
+log_type warning
+log_type notice
+log_type information
+log_timestamp true

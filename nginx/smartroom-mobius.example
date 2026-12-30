@@ -1,0 +1,158 @@
+server {
+    listen 127.0.0.1:443 ssl;
+    server_name localhost smartroom-server;
+
+    server_tokens off;
+
+    ssl_certificate /etc/nginx/smartroom-tls/server.cert.pem;
+    ssl_certificate_key /etc/nginx/smartroom-tls/server.key.pem;
+
+    ssl_client_certificate /etc/nginx/smartroom-tls/ca.cert.pem;
+    ssl_crl /etc/nginx/smartroom-tls/ca.crl.pem;
+
+    ssl_verify_client on;
+    ssl_verify_depth 1;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache off;
+    ssl_session_tickets off;
+
+    client_max_body_size 64k;
+
+    access_log /var/log/nginx/smartroom-mobius-access.log smartroom_security;
+    error_log /var/log/nginx/smartroom-mobius-error.log warn;
+
+    if ($ssl_client_verify != SUCCESS) {
+        return 403;
+    }
+
+    if ($ssl_client_serial != "REPLACE_WITH_AUTHORIZED_CLIENT_SERIAL") {
+        return 403;
+    }
+
+    location = /Mobius {
+        limit_except GET {
+            deny all;
+        }
+
+        proxy_pass http://127.0.0.1:7579;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host localhost;
+        proxy_set_header X-M2M-Origin CSmartRoomNodeRED;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 10s;
+        proxy_send_timeout 10s;
+    }
+
+
+    location = /Mobius/SmartRoom {
+
+        if ($request_method !~ ^GET$) {
+            return 403;
+        }
+
+        if ($args != "") {
+            return 403;
+        }
+
+        proxy_pass http://127.0.0.1:7579/Mobius/SmartRoom;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host localhost;
+        proxy_set_header X-M2M-Origin CSmartRoomNodeRED;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 10s;
+        proxy_send_timeout 10s;
+    }
+
+
+    location = /Mobius/SmartRoom/virtual-sensor-01 {
+
+        if ($request_method !~ ^(GET|POST)$) {
+            return 403;
+        }
+
+        if ($args != "") {
+            return 403;
+        }
+
+        set $smartroom_post_check "";
+
+        if ($request_method = POST) {
+            set $smartroom_post_check P;
+        }
+
+        if ($http_content_type ~* "^application/json;[ ]*ty=4$") {
+            set $smartroom_post_check "${smartroom_post_check}C";
+        }
+
+        if ($smartroom_post_check = P) {
+            return 415;
+        }
+
+        proxy_pass http://127.0.0.1:7579/Mobius/SmartRoom/virtual-sensor-01;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host localhost;
+        proxy_set_header X-M2M-Origin CSmartRoomNodeRED;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 10s;
+        proxy_send_timeout 10s;
+    }
+
+
+    location = /Mobius/SmartRoom/virtual-sensor-02 {
+
+        if ($request_method !~ ^(GET|POST)$) {
+            return 403;
+        }
+
+        if ($args != "") {
+            return 403;
+        }
+
+        set $smartroom_post_check "";
+
+        if ($request_method = POST) {
+            set $smartroom_post_check P;
+        }
+
+        if ($http_content_type ~* "^application/json;[ ]*ty=4$") {
+            set $smartroom_post_check "${smartroom_post_check}C";
+        }
+
+        if ($smartroom_post_check = P) {
+            return 415;
+        }
+
+        proxy_pass http://127.0.0.1:7579/Mobius/SmartRoom/virtual-sensor-02;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host localhost;
+        proxy_set_header X-M2M-Origin CSmartRoomNodeRED;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 10s;
+        proxy_send_timeout 10s;
+    }
+
+    location / {
+        return 403;
+    }
+}

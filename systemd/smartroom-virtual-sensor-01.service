@@ -1,0 +1,32 @@
+# /etc/systemd/system/smartroom-virtual-sensor-01.service
+[Unit]
+Description=SmartRoom Secure Virtual Sensor 01
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+User=smartroom-sim01
+Group=smartroom-sim01
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/smartroom/simulators/publish_sensor.py --sensor 01 --interval 10
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+IPAddressDeny=any
+IPAddressAllow=localhost
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

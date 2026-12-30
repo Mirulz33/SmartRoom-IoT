@@ -1,0 +1,15 @@
+# /etc/systemd/system/smartroom-backend-guard.service
+[Unit]
+Description=SmartRoom Mobius Backend Access Guard
+After=ufw.service nftables.service
+Before=smartroom-mobius.service nginx.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet smartroom_backend_guard
+ExecStart=/usr/sbin/nft -f /etc/smartroom-firewall/backend-guard.nft
+ExecStop=-/usr/sbin/nft delete table inet smartroom_backend_guard
+
+[Install]
+WantedBy=multi-user.target
